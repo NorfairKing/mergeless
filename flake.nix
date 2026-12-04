@@ -18,6 +18,7 @@
     sydtest.flake = false;
     opt-env-conf.url = "github:NorfairKing/opt-env-conf";
     opt-env-conf.flake = false;
+    release-to-hackage.url = "github:NorfairKing/release-to-hackage";
   };
 
   outputs =
@@ -33,6 +34,7 @@
     , fast-myers-diff
     , sydtest
     , opt-env-conf
+    , release-to-hackage
     }:
     let
       system = "x86_64-linux";
@@ -54,7 +56,11 @@
     {
       overrides.${system} = pkgs.callPackage ./nix/overrides.nix { };
       overlays.${system} = import ./nix/overlay.nix;
-      packages.${system} = haskellPackages.mergelessPackages;
+      packages.${system} = haskellPackages.mergelessPackages // {
+        release-to-hackage = release-to-hackage.lib.${system}.makeHackageRelease {
+          packages = haskellPackages.mergelessPackages;
+        };
+      };
       checks.${system} =
         let
           backwardCompatibilityCheckFor = nixpkgs: (haskellPackagesFor nixpkgs).mergelessRelease;
