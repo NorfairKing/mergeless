@@ -1,2 +1,6 @@
-packages: */*.cabal
+packages:
+  mergeless
+  genvalidity-mergeless
+  mergeless-persistent
+
 test-show-details: direct
