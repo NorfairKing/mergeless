@@ -1,11 +1,10 @@
 {
   description = "mergeless";
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-25.11";
+    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-26.11";
+    nixpkgs-26_05.url = "github:NixOS/nixpkgs?ref=nixos-26.05";
+    nixpkgs-25_11.url = "github:NixOS/nixpkgs?ref=nixos-25.11";
     nixpkgs-25_05.url = "github:NixOS/nixpkgs?ref=nixos-25.05";
-    nixpkgs-24_11.url = "github:NixOS/nixpkgs?ref=nixos-24.11";
-    nixpkgs-24_05.url = "github:NixOS/nixpkgs?ref=nixos-24.05";
-    nixpkgs-23_11.url = "github:NixOS/nixpkgs?ref=nixos-23.11";
     pre-commit-hooks.url = "github:cachix/pre-commit-hooks.nix";
     validity.url = "github:NorfairKing/validity";
     validity.flake = false;
@@ -24,10 +23,9 @@
   outputs =
     { self
     , nixpkgs
+    , nixpkgs-26_05
+    , nixpkgs-25_11
     , nixpkgs-25_05
-    , nixpkgs-24_11
-    , nixpkgs-24_05
-    , nixpkgs-23_11
     , pre-commit-hooks
     , validity
     , safe-coloured-text
@@ -62,10 +60,9 @@
           backwardCompatibilityCheckFor = nixpkgs: (haskellPackagesFor nixpkgs).mergelessRelease;
           allNixpkgs = {
             inherit
-              nixpkgs-25_05
-              nixpkgs-24_11
-              nixpkgs-24_05
-              nixpkgs-23_11;
+              nixpkgs-26_05
+              nixpkgs-25_11
+              nixpkgs-25_05;
           };
           backwardCompatibilityChecks = pkgs.lib.mapAttrs (_: nixpkgs: backwardCompatibilityCheckFor nixpkgs) allNixpkgs;
         in
